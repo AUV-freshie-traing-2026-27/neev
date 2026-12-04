@@ -11,7 +11,7 @@ vvd add (vvd a, vvd b){
 	int by = b.size();
 	int bx = b[0].size();
 
-	//need to add an error message if ax!=ay and bx!=by
+	//need to add an error message if ax!=bx and ay!=by
 	
 	vvd c(ay, vector<double>(ax,0));
 
