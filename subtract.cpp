@@ -5,7 +5,7 @@
 using namespace std;
 using vvd = vector<vector<double>>;
 
-vvd add (vvd a, vvd b){
+vvd subtract(vvd a, vvd b){
 	int ay = a.size();
 	int ax = a[0].size();
 	int by = b.size();
