@@ -22,5 +22,12 @@ int main(){
 	cout << "A * B = " << "\n";	
 	print(multiply(a,b)); cout<<"\n";
 
+
+	vvd c = { {-3,2,-1}, {6,-6,7}, {3,-4,4} };
+	cout << "Let us perform LU decomp of matrix c, which is: " << "\n";
+	print(c); cout<<"\n";
+
+	cout << "The upper triangular matrix is: \n";
+	print(U(c));
 	return 0;
 }

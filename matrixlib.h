@@ -10,5 +10,5 @@ void print (vvd a);
 vvd add (vvd a, vvd b);
 vvd subtract (vvd a, vvd b);
 vvd multiply (vvd a, vvd b);
-
+vvd U (vvd a);
 #endif
