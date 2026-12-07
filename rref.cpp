@@ -17,18 +17,17 @@ vvd rref (vvd a){
         int r = R.size();
         int c = R[0].size();    
         int flag=0;
-                
-        for(int i=0; i<c; i++) { //x coord, col number
-                //check if the pivot position has a zero
-                if( R[i][i] == 0){
-                        //go through all lower positiions
-                        //swap if non zero
-                        for(int j=i+1; j<r; j++){ //row num
-                                if( R[j][i] != 0)
-                                        swap(R[j],R[i]);
-                        }
-                }
+  	
+	int temp=0;
+        if(R[0][0]==0){
+                //go through first column
+                while( R[0][0] == 0 ){
+                        swap(R[temp],R[0]);
+                        temp++;
+                }  
         }
+        //made the first position non zero
 
-        return R;
+  	              
+	return R;
 }
