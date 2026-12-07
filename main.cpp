@@ -28,6 +28,10 @@ int main(){
 	print(c); cout<<"\n";
 
 	cout << "The upper triangular matrix is: \n";
-	print(U(c));
+	print(U(c)); cout<<"\n";
+
+	cout << "The lower triangular matrix is: \n";
+	print(L(c)); cout <<"\n";
+
 	return 0;
 }

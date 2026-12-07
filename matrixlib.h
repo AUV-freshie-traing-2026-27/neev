@@ -11,4 +11,5 @@ vvd add (vvd a, vvd b);
 vvd subtract (vvd a, vvd b);
 vvd multiply (vvd a, vvd b);
 vvd U (vvd a);
+vvd L (vvd a);
 #endif
