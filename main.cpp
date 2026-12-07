@@ -1,6 +1,7 @@
 #include <iostream>
 #include "matrixlib.h"
 #include <vector>
+#include <fstream>
 
 using namespace std;
 using vvd = vector<vector<double>>;
