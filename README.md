@@ -7,3 +7,4 @@ LRU cache to store the values of LU decomposition for faster computation
 
 current issues:
 need to add an error message when the matrices are not compatible
+LU decomp doesnt consider PLU, (undefined m), and code for L and U functions is repeated, is there a way to cut down on this? maybe using a class?
