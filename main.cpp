@@ -30,17 +30,17 @@ int main(){
 	Matrix B = Matrix({{1,2,3}, {2,3,4}});
 	Matrix C = A+B;
 	C.print(); cout<<"\n\n";
+	//cout << C << "\n\n";
 
-
-	vvd d = { {-3,2,-1}, {6,-6,7}, {3,-4,4} };
+	vvd c = { {-3,2,-1}, {6,-6,7}, {3,-4,4} };
 	cout << "Let us perform LU decomp of matrix c, which is: " << "\n";
-	print(d); cout<<"\n";
+	print(c); cout<<"\n";
 
 	cout << "The upper triangular matrix is: \n";
-	print(U(d)); cout<<"\n";
+	print(U(c)); cout<<"\n";
 
 	cout << "The lower triangular matrix is: \n";
-	print(L(d)); cout <<"\n";
+	print(L(c)); cout <<"\n";
 
 	return 0;
 }

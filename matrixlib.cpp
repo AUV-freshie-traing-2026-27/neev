@@ -9,6 +9,9 @@ vvd null = vvd(0,vd(0,0));
 
 //Matrix::function_name means that it is a member function of the Matrix class
 //but we are defining the class in the .h file, not here
+//i was getting an error saying that the Matrix class has been "redefined" because it was seen in both .cpp and .h files
+//you are supposed to declare the class and member functions and variables in the .h file
+//but the source code of the functions only in the .cpp file
 
 Matrix::Matrix(int r, int c){
 	matrix = vvd(r, vd(c,0));
@@ -46,20 +49,29 @@ double& Matrix::operator () (int a, int b){
 	return matrix[a][b];
 }
 
+//third way to print a matrix
+//cout << A
+//where A is the object
 
+
+//fourth way to print a matrix
+//cout << a
+//where a is a vvd
 
 
 /*
 //overload cout if we do not want to use M.print()
 //this function was not compiling if written inside the class
-void operator << (ostream& COUT, Matrix& M){
+ostream& operator << (ostream& out, Matrix& M){
 	for(int i=0; i<M.matrix.size(); i++){
 				for(int j=0; j<M.matrix[0].size(); j++)
 						cout << M.matrix[i][j] << " ";
 				cout << "\n";
 	}
+	return out;
 }
 */
+
 
 
 //I was thinking of overloading the = operator so that you can write C = A + B
@@ -201,4 +213,73 @@ vvd multiply(vvd a, vvd b){
 		}
 	}
 	return c;
+}
+
+//upper triangular matrix
+vvd U(vvd a){
+	//first trying when no P required
+
+	int n = a.size();
+	//a is a square matrix
+
+	if(a.size() != a[0].size()){
+		cout << "Code has not been created to find LU decomp of non square matrices\n";
+		return null;
+	}
+
+	vvd L(n, vector<double>(n,0));
+	vvd U = a;
+
+	//we need to check (r,c) these cells
+	//(1,0) (2,0)...(n-1,0)
+	//(2,1) (3,1)...(n-1,1)
+	//...(n-1,n-1)
+
+	for(int i=0; i<n; i++){ //row (y coord)
+		for(int j=0; j<n; j++){ //column (x coord)
+			if(i<=j) break; //not in the lower triangle
+			double m = U[i][j] / U[j][j];
+			L[i][j] = m;
+			for(int k=0; k<n; k++)
+				U[i][k] = U[i][k] - m*U[j][k];
+		}
+		L[i][i] = 1;
+	}
+
+	return U;
+}
+
+//lower triangular matrix
+//pretty much the same code as vvd U
+vvd L(vvd a){
+	//first trying when no P required
+
+	int n = a.size();
+	//a is a square matrix
+
+	if(a.size() != a[0].size()){
+		cout << "Code has not been created to find LU decomp of non square matrices\n";
+		return null;
+	}
+
+	vvd L(n, vector<double>(n,0));
+	vvd U = a;
+
+	//we need to check (r,c) these cells
+	//(1,0) (2,0)...(n-1,0)
+	//(2,1) (3,1)...(n-1,1)
+	//...(n-1,n-1)
+
+	for(int i=0; i<n; i++){ //row (y coord)
+		for(int j=0; j<n; j++){ //column (x coord)
+			if(i<=j) break; //not in the lower triangle
+			double m = U[i][j] / U[j][j];
+			L[i][j] = m;
+			for(int k=0; k<n; k++)
+				U[i][k] = U[i][k] - m*U[j][k];
+		}
+		L[i][i] = 1;
+	}
+
+	return L;
 }
