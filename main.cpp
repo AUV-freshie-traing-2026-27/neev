@@ -24,15 +24,23 @@ int main(){
 	print(multiply(a,b)); cout<<"\n";
 
 
-	vvd c = { {-3,2,-1}, {6,-6,7}, {3,-4,4} };
+	Matrix A = Matrix(2,3);
+	A(1,2)=5;
+	//A = {{0,0,0},{0,0,5}}
+	Matrix B = Matrix({{1,2,3}, {2,3,4}});
+	Matrix C = A+B;
+	C.print(); cout<<"\n\n";
+
+
+	vvd d = { {-3,2,-1}, {6,-6,7}, {3,-4,4} };
 	cout << "Let us perform LU decomp of matrix c, which is: " << "\n";
-	print(c); cout<<"\n";
+	print(d); cout<<"\n";
 
 	cout << "The upper triangular matrix is: \n";
-	print(U(c)); cout<<"\n";
+	print(U(d)); cout<<"\n";
 
 	cout << "The lower triangular matrix is: \n";
-	print(L(c)); cout <<"\n";
+	print(L(d)); cout <<"\n";
 
 	return 0;
 }

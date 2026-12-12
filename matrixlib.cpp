@@ -22,6 +22,7 @@ Matrix::Matrix(vvd m){
 	matrix = m;
 }
 
+//first way to print a matrix
 //A.print()
 void Matrix::print(){
 	for(int i=0; i<matrix.size(); i++){
@@ -31,6 +32,7 @@ void Matrix::print(){
 	}
 }
 
+//second way to print a matrix
 //print(a)
 void print(vvd a){
 	for(int i=0; i<a.size(); i++){
