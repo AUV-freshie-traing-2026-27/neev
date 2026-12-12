@@ -46,6 +46,7 @@ vvd matrix = vvd(0, vd(0,0));
 };
 
 
+/*
 //overload cout if we do not want to use M.print()
 //this function was not compiling if written inside the class
 void operator << (ostream& COUT, Matrix& M){
@@ -55,6 +56,7 @@ void operator << (ostream& COUT, Matrix& M){
 				cout << "\n";
 	}
 }
+*/
 
 
 //I was thinking of overloading the = operator so that you can write C = A + B
