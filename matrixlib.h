@@ -31,4 +31,6 @@ vvd multiply (vvd a, vvd b);
 vvd U (vvd a);
 vvd L (vvd a);
 
+double det (vvd a);
+
 #endif

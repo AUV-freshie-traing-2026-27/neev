@@ -283,3 +283,41 @@ vvd L(vvd a){
 
 	return L;
 }
+
+
+//determinant of a matrix
+
+//in general im getting confused whether i should create functions as
+//option 1: A.det() member function
+//option 2: det(A) accepts a matrix object
+//option 3: det(a) accepts a vvd
+
+double det(vvd a){        
+	double sum = 0;
+    
+	if(a.size() != a[0].size()){
+		cout << "Determinant exists only if the matrix is square\n";
+		return 0;
+	}
+
+    if(a.size()==1) return a[0][0];
+
+	//we will calculate the determinant along the topmost row
+	for(int i=0; i<a.size(); i++){
+
+		//b is going to be the matrix whose minor we need
+		vvd b = a;
+		b.erase(b.begin()); //removes the first row
+		for(int j=0; j<b.size(); j++){ //go downwards along column i
+			b[j].erase(b[j].begin()+i);
+		}
+
+		sum += pow(-1,i) * a[0][i] * det(b);
+	}
+    
+    return sum;
+}
+
+//it was giving a seg fault
+//had to give base case for 1x1 matrix
+//then i made a silly mistake here and made it return 1 instead of a[0][0]

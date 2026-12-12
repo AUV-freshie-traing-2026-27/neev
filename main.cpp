@@ -24,13 +24,13 @@ int main(){
 	print(multiply(a,b)); cout<<"\n";
 
 
-	Matrix A = Matrix(2,3);
-	A(1,2)=5;
-	//A = {{0,0,0},{0,0,5}}
-	Matrix B = Matrix({{1,2,3}, {2,3,4}});
-	Matrix C = A+B;
-	C.print(); cout<<"\n\n";
-	//cout << C << "\n\n";
+	Matrix X = Matrix(2,3);
+	X(1,2)=5;
+	//X = {{0,0,0},{0,0,5}}
+	Matrix Y = Matrix({{1,2,3}, {2,3,4}});
+	Matrix Z = X+Y;
+	Z.print(); cout<<"\n\n";
+	//cout << Z << "\n\n";
 
 	vvd c = { {-3,2,-1}, {6,-6,7}, {3,-4,4} };
 	cout << "Let us perform LU decomp of matrix c, which is: " << "\n";
@@ -41,6 +41,15 @@ int main(){
 
 	cout << "The lower triangular matrix is: \n";
 	print(L(c)); cout <<"\n";
+
+
+	vvd d = { {2,2,3,-2},
+              {2,1,-2,0.1},
+              {1.2,1,2.4,0},
+			  {-1.2,3,0,2} };
+	cout << "\nLet us find the determinant of matrix D, which is: \n";
+	print(d); cout << "\n";
+	cout << "det(D) = " << det(d);
 
 	return 0;
 }
