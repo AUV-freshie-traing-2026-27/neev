@@ -18,6 +18,14 @@ vvd matrix = vvd(0, vd(0,0));
 		matrix = vvd(r, vd(c,0));
 	}
 
+	Matrix(){
+		matrix = vvd(0, vd(0,0));
+	}
+
+	Matrix(vvd m){
+		matrix = m;
+	}
+
 	//print the matrix
 	//A.print()
 	void print(){
@@ -48,23 +56,25 @@ void operator << (ostream& COUT, Matrix& M){
 	}
 }
 
+
 //I was thinking of overloading the = operator so that you can write C = A + B
 //issue is that the LHS is an object while the RHS is a vvd since + returns vvd
 //outside the class, the function said that it needs to be a member function
 //inside the class, the function said that it has too many arguments
-//so i instead am changing the return type of + - *
+//so i instead am changing the return type of + - * to be a Matrix class object
+
 
 //overload the + operator
 //C = A + B
-vvd operator + (Matrix& M, Matrix& N){
+Matrix operator + (Matrix& M, Matrix& N){
 	vvd a = M.matrix;
 	vvd b = N.matrix;
-	vvd c(a.size(), vd(a[0].size(),0));
+	vvd c = vvd(a.size(), vd(a[0].size(),0));
 
 	//checking if they can be added
 	if(a[0].size() != b[0].size() || a.size() != b.size()){
 		cout << "Incompatible matrices\n";
-		return null;
+		return Matrix(); //returns null matrix
 	}
 	
 	for(int i=0; i<a[0].size(); i++){
@@ -72,7 +82,10 @@ vvd operator + (Matrix& M, Matrix& N){
 			c[j][i] = a[j][i] + b[j][i];		
 		}
 	}
-	return c;
+
+	//we are now creating an object called C and making its matrix equal to c
+	Matrix C = Matrix(c);
+	return C;
 }
 
 //addition without overload
@@ -96,7 +109,7 @@ vvd add (vvd a, vvd b){
 
 
 //overload the - operator
-vvd operator - (Matrix& M, Matrix& N){
+Matrix operator - (Matrix& M, Matrix& N){
 	vvd a = M.matrix;
 	vvd b = N.matrix;
 	vvd c(a.size(), vd(a[0].size(),0));
@@ -104,7 +117,7 @@ vvd operator - (Matrix& M, Matrix& N){
 	//checking if they can be subtracted
 	if(a[0].size() != b[0].size() || a.size() != b.size()){
 		cout << "Incompatible matrices\n";
-		return null;
+		return Matrix(); //returns null matrix
 	}
 	
 	for(int i=0; i<a[0].size(); i++){
@@ -112,7 +125,9 @@ vvd operator - (Matrix& M, Matrix& N){
 			c[j][i] = a[j][i] - b[j][i];		
 		}
 	}
-	return c;
+
+	Matrix C = Matrix(c);
+	return C;
 }
 
 //subtraction without overload
@@ -147,14 +162,14 @@ double f(vvd a, vvd b, int j, int i){
 
 //overload the * operator
 //C = A * B
-vvd operator * (Matrix& M, Matrix& N){
+Matrix operator * (Matrix& M, Matrix& N){
 	vvd a = M.matrix;
 	vvd b = N.matrix;
 	vvd c(a.size(), vd(b[0].size(),0));
 
 	if(a[0].size() != b.size()){
 		cout << "Incompatible matrices\n";
-		return null;
+		return Matrix();
 	}
 
 	for(int i=0; i<b[0].size(); i++){
@@ -162,7 +177,9 @@ vvd operator * (Matrix& M, Matrix& N){
 			c[j][i] = f(a,b,j,i);
 		}
 	}
-	return c;
+
+	Matrix C = Matrix(c);
+	return C;
 }
 
 //multiplication without overload
