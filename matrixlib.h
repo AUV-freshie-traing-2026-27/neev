@@ -9,6 +9,7 @@ using vd = vector<double>;
 
 class Matrix{
 public:
+    vvd matrix;
     Matrix(int r, int c);
     Matrix();
     Matrix(vvd m);

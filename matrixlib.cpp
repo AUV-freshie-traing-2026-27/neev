@@ -7,43 +7,31 @@ using vvd = vector<vector<double>>;
 using vd = vector<double>;
 vvd null = vvd(0,vd(0,0));
 
-class Matrix{
-public:
-vvd matrix = vvd(0, vd(0,0));
-//here vvd matrix(0, vd(0,0)) doesnt work cuz compiler thinks "vvd matrix" is a function
+Matrix::Matrix(int r, int c){
+	matrix = vvd(r, vd(c,0));
+}
 
-	//creating an empty matrix of size r*c
-	//Matrix A = Matrix(2,3)
-	Matrix(int r, int c){
-		matrix = vvd(r, vd(c,0));
+Matrix::Matrix(){
+	matrix = vvd(0, vd(0,0));
+}
+
+Matrix::Matrix(vvd m){
+	matrix = m;
+}
+
+void Matrix::print(){
+	for(int i=0; i<matrix.size(); i++){
+				for(int j=0; j<matrix[0].size(); j++)
+						cout << matrix[i][j] << " ";
+				cout << "\n";
 	}
+}
 
-	Matrix(){
-		matrix = vvd(0, vd(0,0));
-	}
-
-	Matrix(vvd m){
-		matrix = m;
-	}
-
-	//print the matrix
-	//A.print()
-	void print(){
-		for(int i=0; i<matrix.size(); i++){
-					for(int j=0; j<matrix[0].size(); j++)
-							cout << matrix[i][j] << " ";
-					cout << "\n";
-		}
-	}
-
-	//need & symbol to be able to write to it else a copy is created
-	//we can now write A(1,2) instead of A.matrix[1][2]
-	double& operator () (int a, int b){
-		return matrix[a][b];
-	}
+double& Matrix::operator () (int a, int b){
+	return matrix[a][b];
+}
 
 
-};
 
 
 /*
