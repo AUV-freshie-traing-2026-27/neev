@@ -83,12 +83,11 @@ Matrix operator + (Matrix& M, Matrix& N){
 		}
 	}
 
-	//we are now creating an object called C and making its matrix equal to c
-	Matrix C = Matrix(c);
-	return C;
+	//Matrix C = Matrix(c); return C;
+	return Matrix(c); //this is shorter
 }
 
-//addition without overload
+//old addition function
 //c = add(a,b)
 vvd add (vvd a, vvd b){
 	vvd c(a.size(), vd(a[0].size(),0));
@@ -126,11 +125,10 @@ Matrix operator - (Matrix& M, Matrix& N){
 		}
 	}
 
-	Matrix C = Matrix(c);
-	return C;
+	return Matrix(c);
 }
 
-//subtraction without overload
+//old subtraction function
 //c = subtract(a,b)
 vvd subtract (vvd a, vvd b){
 	vvd c(a.size(), vd(a[0].size(),0));
@@ -178,11 +176,11 @@ Matrix operator * (Matrix& M, Matrix& N){
 		}
 	}
 
-	Matrix C = Matrix(c);
-	return C;
+	return Matrix(c);
 }
 
-//multiplication without overload
+
+//old multiplication function
 //c = multiply(a,b)
 vvd multiply(vvd a, vvd b){
 	vvd c(a.size(), vd(b[0].size(),0));
