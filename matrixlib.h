@@ -18,6 +18,7 @@ public:
     double& operator () (int a, int b);
 };
 
+void print(vvd a);
 
 Matrix operator + (Matrix& M, Matrix& N);
 Matrix operator - (Matrix& M, Matrix& N);
