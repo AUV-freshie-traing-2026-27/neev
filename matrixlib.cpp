@@ -49,38 +49,6 @@ double& Matrix::operator () (int a, int b){
 	return matrix[a][b];
 }
 
-//third way to print a matrix
-//cout << A
-//where A is the object
-
-
-//fourth way to print a matrix
-//cout << a
-//where a is a vvd
-
-
-/*
-//overload cout if we do not want to use M.print()
-//this function was not compiling if written inside the class
-ostream& operator << (ostream& out, Matrix& M){
-	for(int i=0; i<M.matrix.size(); i++){
-				for(int j=0; j<M.matrix[0].size(); j++)
-						cout << M.matrix[i][j] << " ";
-				cout << "\n";
-	}
-	return out;
-}
-*/
-
-
-
-//I was thinking of overloading the = operator so that you can write C = A + B
-//issue is that the LHS is an object while the RHS is a vvd since + returns vvd
-//outside the class, the function said that it needs to be a member function
-//inside the class, the function said that it has too many arguments
-//so i instead am changing the return type of + - * to be a Matrix class object
-
-
 //overload the + operator
 //C = A + B
 Matrix operator + (Matrix& M, Matrix& N){
