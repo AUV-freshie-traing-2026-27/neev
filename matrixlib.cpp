@@ -48,11 +48,36 @@ void operator << (ostream& COUT, Matrix& M){
 	}
 }
 
+//I was thinking of overloading the = operator so that you can write C = A + B
+//issue is that the LHS is an object while the RHS is a vvd since + returns vvd
+//outside the class, the function said that it needs to be a member function
+//inside the class, the function said that it has too many arguments
+//so i instead am changing the return type of + - *
 
 //overload the + operator
+//C = A + B
 vvd operator + (Matrix& M, Matrix& N){
 	vvd a = M.matrix;
 	vvd b = N.matrix;
+	vvd c(a.size(), vd(a[0].size(),0));
+
+	//checking if they can be added
+	if(a[0].size() != b[0].size() || a.size() != b.size()){
+		cout << "Incompatible matrices\n";
+		return null;
+	}
+	
+	for(int i=0; i<a[0].size(); i++){
+		for(int j=0; j<a.size(); j++){
+			c[j][i] = a[j][i] + b[j][i];		
+		}
+	}
+	return c;
+}
+
+//addition without overload
+//c = add(a,b)
+vvd add (vvd a, vvd b){
 	vvd c(a.size(), vd(a[0].size(),0));
 
 	//checking if they can be added
@@ -76,7 +101,26 @@ vvd operator - (Matrix& M, Matrix& N){
 	vvd b = N.matrix;
 	vvd c(a.size(), vd(a[0].size(),0));
 
-	//checking if they can be added
+	//checking if they can be subtracted
+	if(a[0].size() != b[0].size() || a.size() != b.size()){
+		cout << "Incompatible matrices\n";
+		return null;
+	}
+	
+	for(int i=0; i<a[0].size(); i++){
+		for(int j=0; j<a.size(); j++){
+			c[j][i] = a[j][i] - b[j][i];		
+		}
+	}
+	return c;
+}
+
+//subtraction without overload
+//c = subtract(a,b)
+vvd subtract (vvd a, vvd b){
+	vvd c(a.size(), vd(a[0].size(),0));
+
+	//checking if they can be subtracted
 	if(a[0].size() != b[0].size() || a.size() != b.size()){
 		cout << "Incompatible matrices\n";
 		return null;
@@ -102,9 +146,28 @@ double f(vvd a, vvd b, int j, int i){
 
 
 //overload the * operator
+//C = A * B
 vvd operator * (Matrix& M, Matrix& N){
 	vvd a = M.matrix;
 	vvd b = N.matrix;
+	vvd c(a.size(), vd(b[0].size(),0));
+
+	if(a[0].size() != b.size()){
+		cout << "Incompatible matrices\n";
+		return null;
+	}
+
+	for(int i=0; i<b[0].size(); i++){
+		for(int j=0; j<a.size(); j++){
+			c[j][i] = f(a,b,j,i);
+		}
+	}
+	return c;
+}
+
+//multiplication without overload
+//c = multiply(a,b)
+vvd multiply(vvd a, vvd b){
 	vvd c(a.size(), vd(b[0].size(),0));
 
 	if(a[0].size() != b.size()){
