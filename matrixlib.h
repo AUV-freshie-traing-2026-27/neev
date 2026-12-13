@@ -29,11 +29,18 @@ vvd add (vvd a, vvd b);
 vvd subtract (vvd a, vvd b);
 vvd multiply (vvd a, vvd b);
 
+double det (vvd a);
+
 vvd U (vvd a);
 vvd L (vvd a);
-vd gety(vvd A, vd B);
-vd solve(vvd A, vd B);
+vd gety (vvd A, vd B);
+vd solve (vvd A, vd B);
 
-double det (vvd a);
+void swap (vd &a, vd &b);
+vvd augment (vvd a, vvd b);
+vvd right_side (vvd a);
+vvd rref (vvd a);
+vvd inverse (vvd a);
+
 
 #endif

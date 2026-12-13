@@ -191,6 +191,41 @@ vvd multiply(vvd a, vvd b){
 	return c;
 }
 
+
+//determinant of a matrix
+
+//in general im getting confused whether i should create functions as
+//option 1: A.det() member function
+//option 2: det(A) accepts a matrix object
+//option 3: det(a) accepts a vvd
+
+double det(vvd a){        
+	double sum = 0;
+    
+	if(a.size() != a[0].size()){
+		cout << "Determinant exists only if the matrix is square\n";
+		return 0;
+	}
+
+    if(a.size()==1) return a[0][0];
+
+	//we will calculate the determinant along the topmost row
+	for(int i=0; i<a.size(); i++){
+
+		//b is going to be the matrix whose minor we need
+		vvd b = a;
+		b.erase(b.begin()); //removes the first row
+		for(int j=0; j<b.size(); j++){ //go downwards along column i
+			b[j].erase(b[j].begin()+i);
+		}
+
+		sum += pow(-1,i) * a[0][i] * det(b);
+	}
+    
+    return sum;
+}
+
+
 //upper triangular matrix
 vvd U(vvd a){
 	//first trying when no P required
@@ -206,7 +241,7 @@ vvd U(vvd a){
 	vvd L(n, vector<double>(n,0));
 	vvd U = a;
 
-	//we need to check (r,c) these cells
+	//we need to make (r,c) these cells zero
 	//(1,0) (2,0)...(n-1,0)
 	//(2,1) (3,1)...(n-1,1)
 	//...(n-1,n-1)
@@ -247,7 +282,7 @@ vvd L(vvd a){
 	vvd L(n, vector<double>(n,0));
 	vvd U = a;
 
-	//we need to check (r,c) these cells
+	//we need to make (r,c) these cells zero
 	//(1,0) (2,0)...(n-1,0)
 	//(2,1) (3,1)...(n-1,1)
 	//...(n-1,n-1)
@@ -302,7 +337,7 @@ vd solve(vvd A, vd B){
 		return {};
 	}
 
-	if(det(A)==0){
+	if(det(A) < 1e-10){
 		cout << "A cannot be a singular matrix";
 		return {};
 	}
@@ -323,40 +358,117 @@ vd solve(vvd A, vd B){
 
 }
 
-
-//determinant of a matrix
-
-//in general im getting confused whether i should create functions as
-//option 1: A.det() member function
-//option 2: det(A) accepts a matrix object
-//option 3: det(a) accepts a vvd
-
-double det(vvd a){        
-	double sum = 0;
-    
-	if(a.size() != a[0].size()){
-		cout << "Determinant exists only if the matrix is square\n";
-		return 0;
-	}
-
-    if(a.size()==1) return a[0][0];
-
-	//we will calculate the determinant along the topmost row
-	for(int i=0; i<a.size(); i++){
-
-		//b is going to be the matrix whose minor we need
-		vvd b = a;
-		b.erase(b.begin()); //removes the first row
-		for(int j=0; j<b.size(); j++){ //go downwards along column i
-			b[j].erase(b[j].begin()+i);
-		}
-
-		sum += pow(-1,i) * a[0][i] * det(b);
-	}
-    
-    return sum;
+//swapping using temp
+//helper function for gauss jordan elimination
+void swap (vd &a, vd &b){
+	vd c = a;
+	a = b;
+	b = c;
 }
 
-//it was giving a seg fault
-//forgot to give base case for 1x1 matrix
-//then i made a silly mistake here and made it return 1 instead of a[0][0]
+vvd augment (vvd a, vvd b){
+	if(a.size() != b.size()){
+		cout << "Matrices have different number of rows, cannot be augmented\n";
+		return null;
+	}
+
+	vvd c(a.size(), vd(a[0].size()+b[0].size(),0));
+	for(int i=0; i<a.size(); i++){
+		for(int j=0; j<a[0].size(); j++){
+			c[i][j] = a[i][j];
+		}
+		for(int j=0; j<b[0].size(); j++){
+			c[i][j+a[0].size()] = b[i][j];
+ 		}
+	}
+
+	return c;
+}
+
+//helper function for matrix inversion
+//returns the right half of a matrix, used to de-augment a matrix
+vvd right_side (vvd a){
+	vvd c = vvd(a.size(), vd( (a[0].size())/2,0) );
+
+	for(int i=0; i<a.size(); i++){
+		for(int j=0; j<(a[0].size())/2; j++){
+			c[i][j] = a[i][j+(a[0].size())/2];
+		}
+	}
+	return c;
+}
+
+//reduced row echelon form (gauss jordan elimination)
+//this has been created solely for the purpose of finding inverse
+//so this will work only when the final matrix has 1 at (i,i) positions
+vvd rref (vvd a){
+	vvd R = a; //creating duplicate
+  	
+	for(int i=0; i<R.size(); i++){
+		//moving from left to right
+		//only till R.size() which is half of R[0].size()
+
+		int temp=0;
+		//go through column and keep swapping if pivot is zero
+		while( R[i][i] == 0 ){
+			if( R[temp][i] != 0){
+				swap(R[temp],R[i]);
+				break;
+			}
+			temp++;
+		}  
+		
+		
+		//applying row operation
+		for(int j=0; j<R.size(); j++){
+
+			//exclude j==i case cuz [i,i] does not need to be made 0
+			if(j==i) continue;
+
+			double m = R[j][i] / R[i][i];
+
+			//now do row_j = row_j - m*row_i
+			for(int k=0; k<R[0].size(); k++){
+				R[j][k] = R[j][k] - m*R[i][k];
+			}
+
+			//go through elements and fix rounding errors
+			//i squared it cuz i didnt want to use absolute value
+			if( pow(R[j][i],2) < 1e-10) {R[j][i]=0;}
+
+			//checking each step
+			//print(R); cout << "\n";
+		}
+	}
+
+	for(int i=0; i<R.size(); i++){
+		double m = R[i][i];
+		for(int j=0; j<R[0].size(); j++){
+			R[i][j] /= m;
+			
+			//fix rounding errors
+			if( pow(R[i][j],2) < 1e-10) {R[i][j]=0;}
+		}
+	}
+	return R;
+
+
+}
+
+vvd inverse (vvd a){
+	if(a.size() != a[0].size()){
+		cout << "Inverse exists only if the matrix is square\n";
+		return null;
+	}
+
+	if(det(a) < 1e-10){
+		cout << "Inverse does not exist if the matrix is singular\n";
+		return null;
+	}
+
+	vvd identity = vvd(a.size(), vd(a.size(),0));
+	for(int i=0; i<a.size(); i++){
+		identity[i][i] = 1;
+	}
+	return right_side(rref(augment(a,identity)));
+}

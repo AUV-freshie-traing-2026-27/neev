@@ -32,17 +32,7 @@ int main(){
 	Z.print(); cout<<"\n\n";
 	//cout << Z << "\n\n";
 
-	vvd c = { {-3,2,-1}, {6,-6,7}, {3,-4,4} };
-	cout << "Let us perform LU decomp of matrix c, which is: " << "\n";
-	print(c); cout<<"\n";
-
-	cout << "The upper triangular matrix is: \n";
-	print(U(c)); cout<<"\n";
-
-	cout << "The lower triangular matrix is: \n";
-	print(L(c)); cout <<"\n";
-
-
+	
 	vvd d = { {2,2,3,-2},
               {2,1,-2,0.1},
               {1.2,1,2.4,0},
@@ -58,14 +48,27 @@ int main(){
 	vd n = {-1,-7,-6};
 
 	cout << "\nLet us now solve the equation Mx = N using LU decomposition\n\n";
-	cout << "The matrix M is: \n";
-	print(m); cout<<"\n";
-	cout << "The vector N is: \n";
-	print(n); cout<<"\n";
-	cout << "The intermediate vector y is: \n";
-	print(gety(m,n)); cout<<"\n";
-	cout << "The solution vector x is: \n";
-	print(solve(m,n));
+	cout << "The matrix M is: \n"; print(m); cout<<"\n";
+	cout << "The vector N is: \n"; print(n); cout<<"\n";
+	cout << "The upper triangular matrix is: \n"; print(U(m)); cout<<"\n";
+	cout << "The lower triangular matrix is: \n"; print(L(m)); cout <<"\n";
+	cout << "The intermediate vector y is: \n"; print(gety(m,n)); cout<<"\n";
+	cout << "The solution vector x is: \n"; print(solve(m,n)); cout<<"\n\n";
+
+	cout << "Reduced row echelon form testing:\n";
+	vvd p = {{0,-3,-2},
+			 {1,-4,-2},
+			 {-3,4,1}};
+	vvd i = {{1,0,0},
+			 {0,1,0},
+			 {0,0,1}};
+	print(augment(p,i)); cout<<"\n";
+	print(rref(augment(p,i))); cout<<"\n\n\n";
+	
+	cout << "Let us find the inverse of the matrix P: \n";
+	print(p); cout<<"\n";
+	cout << "The inverse is: \n";
+	print(inverse(p));
 
 	return 0;
 }
