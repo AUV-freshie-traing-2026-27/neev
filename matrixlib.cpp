@@ -310,7 +310,7 @@ vd gety(vvd A, vd B){
 	
 	for(int i=0; i<B.size(); i++){
 
-		int sum = 0;
+		double sum = 0;
 		for(int j=0; j<i; j++){
 			sum += l[i][j] * y[j];
 		}
@@ -323,9 +323,6 @@ vd gety(vvd A, vd B){
 
 //Ux=y
 vd solve(vvd A, vd B){
-	vvd u = U(A);
-	vd x(A.size(),0);
-	vd y = gety(A,B);
 
 	if(A.size() != A[0].size()){
 		cout << "A must be a square matrix";
@@ -337,14 +334,18 @@ vd solve(vvd A, vd B){
 		return {};
 	}
 
-	if(det(A) < 1e-10){
+	if(pow(det(A),2) < 1e-20){
 		cout << "A cannot be a singular matrix";
 		return {};
 	}
 
+	vvd u = U(A);
+	vd x(A.size(),0);
+	vd y = gety(A,B);
+
 	for(int i=B.size()-1; i>=0; i--){
 		
-		int sum = 0;
+		double sum = 0;
 		for(int j=i+1; j<B.size(); j++){
 			sum += u[i][j] * x[j];
 		}
@@ -408,7 +409,7 @@ vvd rref (vvd a){
 		//moving from left to right
 		//only till R.size() which is half of R[0].size()
 
-		int temp=0;
+		int temp=i+1;
 		//go through column and keep swapping if pivot is zero
 		while( R[i][i] == 0 ){
 			if( R[temp][i] != 0){
@@ -434,7 +435,7 @@ vvd rref (vvd a){
 
 			//go through elements and fix rounding errors
 			//i squared it cuz i didnt want to use absolute value
-			if( pow(R[j][i],2) < 1e-10) {R[j][i]=0;}
+			if( pow(R[j][i],2) < 1e-20) {R[j][i]=0;}
 
 			//checking each step
 			//print(R); cout << "\n";
@@ -447,7 +448,7 @@ vvd rref (vvd a){
 			R[i][j] /= m;
 			
 			//fix rounding errors
-			if( pow(R[i][j],2) < 1e-10) {R[i][j]=0;}
+			if( pow(R[i][j],2) < 1e-20) {R[i][j]=0;}
 		}
 	}
 	return R;
@@ -461,7 +462,7 @@ vvd inverse (vvd a){
 		return null;
 	}
 
-	if(det(a) < 1e-10){
+	if(pow(det(a),2) < 1e-20){
 		cout << "Inverse does not exist if the matrix is singular\n";
 		return null;
 	}

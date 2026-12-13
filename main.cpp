@@ -1,7 +1,6 @@
 #include <iostream>
 #include "matrixlib.h"
 #include <vector>
-#include <fstream>
 
 using namespace std;
 using vvd = vector<vector<double>>;
@@ -68,7 +67,10 @@ int main(){
 	cout << "Let us find the inverse of the matrix P: \n";
 	print(p); cout<<"\n";
 	cout << "The inverse is: \n";
-	print(inverse(p));
+	print(inverse(p)); cout<<"\n\n";
+	
+	vvd k = vvd(2,vd(2,0));
+	print(inverse(k)); cout<<"\n\n";
 
 	return 0;
 }
