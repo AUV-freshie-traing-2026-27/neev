@@ -45,6 +45,14 @@ void print(vvd a){
 	}
 }
 
+//second way but now for vectors
+void print(vd a){
+	for(int i=0; i<a.size(); i++){
+				cout << a[i] << " ";
+	}
+	cout << "\n";
+}
+
 double& Matrix::operator () (int a, int b){
 	return matrix[a][b];
 }
@@ -206,6 +214,12 @@ vvd U(vvd a){
 	for(int i=0; i<n; i++){ //row (y coord)
 		for(int j=0; j<n; j++){ //column (x coord)
 			if(i<=j) break; //not in the lower triangle
+
+			if(U[j][j]==0){
+				cout << "A pivot is zero, code hasn't been made to work with this yet\n";
+				return null;
+			}
+
 			double m = U[i][j] / U[j][j];
 			L[i][j] = m;
 			for(int k=0; k<n; k++)
@@ -252,6 +266,63 @@ vvd L(vvd a){
 	return L;
 }
 
+//Ax=B
+//LUx=B
+//Ly=B
+vd gety(vvd A, vd B){
+	vvd l = L(A); //this was giving an error if i wrote "vvd L"
+	vd y = vd(B.size(), 0);
+	
+	for(int i=0; i<B.size(); i++){
+
+		int sum = 0;
+		for(int j=0; j<i; j++){
+			sum += l[i][j] * y[j];
+		}
+
+		y[i] = B[i] - sum;
+	}
+
+	return y;
+}
+
+//Ux=y
+vd solve(vvd A, vd B){
+	vvd u = U(A);
+	vd x(A.size(),0);
+	vd y = gety(A,B);
+
+	if(A.size() != A[0].size()){
+		cout << "A must be a square matrix";
+		return {};
+	}
+
+	if(A.size() != B.size()){
+		cout << "A and B do not have the same number of rows";
+		return {};
+	}
+
+	if(det(A)==0){
+		cout << "A cannot be a singular matrix";
+		return {};
+	}
+
+	for(int i=B.size()-1; i>=0; i--){
+		
+		int sum = 0;
+		for(int j=i+1; j<B.size(); j++){
+			sum += u[i][j] * x[j];
+		}
+
+		x[i] = (y[i] - sum) / (u[i][i]);
+		//u[i][i] can be 0 only if A was singular
+		//but we have already taken care of that
+	}
+
+	return x;
+
+}
+
 
 //determinant of a matrix
 
@@ -287,5 +358,5 @@ double det(vvd a){
 }
 
 //it was giving a seg fault
-//had to give base case for 1x1 matrix
+//forgot to give base case for 1x1 matrix
 //then i made a silly mistake here and made it return 1 instead of a[0][0]

@@ -19,6 +19,7 @@ public:
 };
 
 void print(vvd a);
+void print(vd a);
 
 Matrix operator + (Matrix& M, Matrix& N);
 Matrix operator - (Matrix& M, Matrix& N);
@@ -30,6 +31,8 @@ vvd multiply (vvd a, vvd b);
 
 vvd U (vvd a);
 vvd L (vvd a);
+vd gety(vvd A, vd B);
+vd solve(vvd A, vd B);
 
 double det (vvd a);
 

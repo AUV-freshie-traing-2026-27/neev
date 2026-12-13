@@ -49,7 +49,23 @@ int main(){
 			  {-1.2,3,0,2} };
 	cout << "\nLet us find the determinant of matrix D, which is: \n";
 	print(d); cout << "\n";
-	cout << "det(D) = " << det(d);
+	cout << "det(D) = " << det(d) <<"\n\n";
+
+
+	vvd m = {{-3,2,-1},
+			 {6,-6,7},
+			 {3,-4,4}};
+	vd n = {-1,-7,-6};
+
+	cout << "\nLet us now solve the equation Mx = N using LU decomposition\n\n";
+	cout << "The matrix M is: \n";
+	print(m); cout<<"\n";
+	cout << "The vector N is: \n";
+	print(n); cout<<"\n";
+	cout << "The intermediate vector y is: \n";
+	print(gety(m,n)); cout<<"\n";
+	cout << "The solution vector x is: \n";
+	print(solve(m,n));
 
 	return 0;
 }
