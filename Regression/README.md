@@ -1,3 +1,4 @@
 current doubts:\
-for gradient descent, while finding the partial derivative, if i want to get the exact value, i can write delc/delm as summation of 2(y_i - mx_i - b)(-x_i) but the issue is that this will take a loop to iterate thorugh all i...but this is already in a while loop, so the time taken will be much more and the code will be far inefficient\
-i need to have a look at a partial derivative function
+made a multiple linear regression class\
+calculated gradient by summing over -2()()\
+code is slow and has terrible time complexity\
